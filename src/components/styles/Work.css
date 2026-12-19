@@ -3,14 +3,14 @@
   position: relative;
   z-index: 1;
   background-color: var(--backgroundColor);
-  padding: 80px 0;
+  padding: clamp(48px, 8vw, 90px) 0;
 }
 
 .work-section h2 {
-  font-size: 70px;
+  font-size: clamp(2.2rem, 1.3rem + 3vw, 4.4rem);
   font-weight: 500;
   margin-top: 0;
-  margin-bottom: 50px;
+  margin-bottom: clamp(28px, 4vw, 50px);
 }
 
 .work-section h2 > span {
@@ -25,6 +25,8 @@
 .carousel-wrapper {
   position: relative;
   width: 100%;
+  /* keep arrows within the viewport on every screen size */
+  --arrow-inset: max(8px, calc(50% - 670px));
 }
 
 .carousel-track-container {
@@ -44,28 +46,29 @@
   min-width: 100%;
   flex-shrink: 0;
   box-sizing: border-box;
-  padding: 80px 0;
-  min-height: 600px;
+  padding: clamp(40px, 6vw, 80px) 0;
+  min-height: clamp(420px, 58vh, 660px);
 }
 
 .carousel-content {
   display: flex;
   align-items: flex-start;
-  gap: 80px;
+  gap: clamp(28px, 5vw, 80px);
   width: 100%;
-  max-width: 1200px;
+  max-width: min(1200px, 100%);
   margin: 0 auto;
 }
 
 .carousel-info {
   flex: 1.2;
   display: flex;
-  gap: 40px;
+  gap: clamp(20px, 3vw, 40px);
   align-items: flex-start;
+  min-width: 0;
 }
 
 .carousel-number h3 {
-  font-size: 80px;
+  font-size: clamp(2.5rem, 1.4rem + 3vw, 5rem);
   line-height: 1;
   margin: 0;
   font-weight: 700;
@@ -83,10 +86,11 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+  min-width: 0;
 }
 
 .carousel-details h4 {
-  font-size: 42px;
+  font-size: clamp(1.5rem, 1rem + 1.6vw, 2.6rem);
   font-weight: 600;
   margin: 0;
   color: #fff;
@@ -97,7 +101,7 @@
   font-weight: 400;
   color: var(--accentColor);
   margin: 0;
-  font-size: 14px;
+  font-size: clamp(12px, 0.8rem + 0.2vw, 14px);
   text-transform: uppercase;
   letter-spacing: 2px;
   margin-bottom: 15px;
@@ -110,11 +114,11 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
-  max-width: 550px;
+  max-width: min(550px, 100%);
 }
 
 .carousel-description li {
-  font-size: 15px;
+  font-size: clamp(13px, 0.85rem + 0.15vw, 15px);
   line-height: 1.6;
   font-weight: 300;
   color: #c4c4c4;
@@ -136,11 +140,12 @@
 
 .carousel-tools {
   margin-top: 30px;
-  padding: 15px 20px;
+  padding: clamp(12px, 1.6vw, 15px) clamp(16px, 2vw, 20px);
   background: rgba(255, 255, 255, 0.03);
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.05);
   display: inline-block;
+  max-width: 100%;
 }
 
 .carousel-tools .tools-label {
@@ -157,7 +162,7 @@
   font-weight: 400;
   color: #fff;
   margin: 0;
-  font-size: 13px;
+  font-size: clamp(12px, 0.8rem, 13px);
   opacity: 0.9;
 }
 
@@ -167,6 +172,7 @@
   justify-content: center;
   align-items: center;
   perspective: 1000px;
+  min-width: 0;
 }
 
 /* ── Navigation Arrows ── */
@@ -178,13 +184,13 @@
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
   color: #eae5ec;
-  width: 50px;
-  height: 50px;
+  width: clamp(40px, 4vw, 50px);
+  height: clamp(40px, 4vw, 50px);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 22px;
+  font-size: clamp(18px, 1.6vw, 22px);
   cursor: pointer;
   transition: all 0.3s ease;
   backdrop-filter: blur(8px);
@@ -198,11 +204,11 @@
 }
 
 .carousel-arrow-left {
-  left: -70px;
+  left: var(--arrow-inset);
 }
 
 .carousel-arrow-right {
-  right: -70px;
+  right: var(--arrow-inset);
 }
 
 /* ── Dot Indicators ── */
@@ -244,6 +250,7 @@
 
 .work-image-in {
   position: relative;
+  max-width: 100%;
 }
 
 .work-link {
@@ -285,7 +292,7 @@
 
 .work-image img {
   width: 100%;
-  max-width: 600px;
+  max-width: min(600px, 100%);
   height: auto;
   border-radius: 12px;
   box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
@@ -298,42 +305,6 @@
 }
 
 /* ── Responsive ── */
-@media only screen and (max-width: 1600px) {
-  .carousel-arrow-left {
-    left: -60px;
-  }
-
-  .carousel-arrow-right {
-    right: -60px;
-  }
-}
-
-@media only screen and (max-width: 1400px) {
-  .work-section h2 {
-    font-size: 50px;
-  }
-
-  .carousel-details h4 {
-    font-size: 22px;
-  }
-
-  .carousel-number h3 {
-    font-size: 45px;
-  }
-
-  .carousel-content {
-    gap: 40px;
-  }
-
-  .carousel-arrow-left {
-    left: 10px;
-  }
-
-  .carousel-arrow-right {
-    right: 10px;
-  }
-}
-
 @media only screen and (max-width: 1025px) {
   .carousel-content {
     flex-direction: column;
@@ -347,49 +318,17 @@
   .carousel-image-wrapper {
     width: 100%;
   }
-
-  .carousel-arrow {
-    width: 40px;
-    height: 40px;
-    font-size: 18px;
-  }
-
-  .carousel-arrow-left {
-    left: 10px;
-  }
-
-  .carousel-arrow-right {
-    right: 10px;
-  }
 }
 
 @media only screen and (max-width: 900px) {
-  .work-section {
-    padding: 50px 0;
-  }
-
-  .work-section h2 {
-    font-size: 40px;
-    margin-bottom: 30px;
-  }
-
-  .carousel-number h3 {
-    font-size: 35px;
-  }
-
-  .carousel-details h4 {
-    font-size: 20px;
-  }
-
-  .carousel-content {
-    gap: 20px;
-  }
-
   .carousel-slide {
-    padding: 30px 0;
+    min-height: 0;
+    padding: clamp(30px, 6vw, 50px) 0;
   }
 
   .work-image img {
-    max-height: 250px;
+    max-height: 280px;
+    width: auto;
+    max-width: 100%;
   }
 }
