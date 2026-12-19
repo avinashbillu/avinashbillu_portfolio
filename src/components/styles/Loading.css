@@ -11,11 +11,11 @@
 }
 
 .loading-button {
-  padding: clamp(14px, 2vw, 30px) clamp(32px, 5vw, 70px);
+  padding: 20px 50px;
   border-radius: 100px;
   background-color: #000;
   overflow: hidden;
-  font-size: clamp(14px, 1.6vw, 25px);
+  font-size: 18px;
   font-weight: 500;
   position: relative;
   z-index: 9;
@@ -46,7 +46,7 @@
 }
 
 .loading-wrap {
-  --Lsize: clamp(120px, 16vw, 210px);
+  --Lsize: 145px;
   padding: 6px;
   position: relative;
   min-width: 0px;
@@ -69,7 +69,6 @@
   min-width: calc(100vw + 5000px);
   border-radius: 5000px;
   min-height: calc(100vh + 500px);
-  min-height: calc(100dvh + 500px);
   box-shadow: none;
 }
 
@@ -190,7 +189,7 @@
   /* height: 45px; */
   top: 50%;
   transition: 1s;
-  left: clamp(28px, 4vw, 70px);
+  left: 50px;
   z-index: 9;
   transform: translateY(-50%);
 }
@@ -207,7 +206,7 @@
   display: flex;
   justify-content: space-between;
   box-sizing: border-box;
-  padding: clamp(18px, 2.5vw, 35px) 0px;
+  padding: 20px 0px;
   left: 50%;
   transform: translateX(-50%);
   top: 0;
@@ -216,7 +215,7 @@
 
 .loader-title {
   font-weight: 700;
-  font-size: clamp(14px, 1.1vw, 18px);
+  font-size: 14px;
   letter-spacing: 0.2px;
 }
 
@@ -318,13 +317,13 @@
   width: 100%;
   transform: translateY(-50%);
   color: var(--backgroundColor);
-  font-size: clamp(28px, 5vw, 100px);
+  font-size: 60px;
   font-weight: 600;
   text-transform: uppercase;
 }
 
 .loading-marquee span {
-  padding: 0px clamp(20px, 3.5vw, 50px);
+  padding: 0px 50px;
   position: relative;
 }
 
@@ -374,9 +373,41 @@
   }
 }
 
-@media only screen and (max-width: 480px) {
-  /* Keep the decorative loader game compact on small screens */
-  .loaderGame-container {
-    transform: scale(0.32);
+@media only screen and (min-width: 1400px) {
+  .loading-wrap {
+    --Lsize: 210px;
+  }
+
+  .loading-button {
+    padding: 30px 70px;
+    font-size: 25px;
+  }
+
+  .loading-container {
+    left: 70px;
+  }
+
+  .loading-marquee {
+    font-size: 100px;
+  }
+}
+
+@media only screen and (min-width: 500px) {
+  .loading-header {
+    padding: 20px 0px;
+  }
+
+  .loader-title {
+    font-size: 16px;
+  }
+}
+
+@media only screen and (min-width: 1200px) {
+  .loading-header {
+    padding: 35px 0px;
+  }
+
+  .loader-title {
+    font-size: 18px;
   }
 }

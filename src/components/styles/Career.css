@@ -8,13 +8,13 @@
   opacity: 1;
   height: auto;
   margin: auto;
-  margin-bottom: clamp(140px, 16vw, 260px);
-  padding: clamp(80px, 10vw, 140px) 0px;
+  margin-bottom: 250px;
+  padding: 120px 0px;
 }
 
 .career-section h2 {
   font-family: "Outfit", sans-serif;
-  font-size: clamp(2.4rem, 1.5rem + 3.4vw, 5rem);
+  font-size: 80px;
   line-height: 1.1;
   font-weight: 400;
   text-align: center;
@@ -23,8 +23,8 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
-  margin-top: clamp(20px, 3vw, 50px);
-  margin-bottom: clamp(48px, 7vw, 100px);
+  margin-top: 50px;
+  margin-bottom: 100px;
   letter-spacing: -0.02em;
 }
 
@@ -44,9 +44,8 @@
 .career-info-box {
   display: flex;
   justify-content: space-between;
-  margin-bottom: clamp(48px, 6vw, 80px);
+  margin-bottom: 80px;
   transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  gap: clamp(16px, 3vw, 40px);
 }
 
 .career-info-box:hover {
@@ -56,7 +55,7 @@
 .career-info-box p {
   width: 40%;
   font-family: "Outfit", sans-serif;
-  font-size: clamp(15px, 0.95rem + 0.3vw, 18px);
+  font-size: 18px;
   font-weight: 300;
   line-height: 1.6;
   margin: 0;
@@ -67,12 +66,12 @@
   display: flex;
   width: 40%;
   justify-content: space-between;
-  gap: clamp(20px, 3vw, 50px);
+  gap: 50px;
 }
 
 .career-info h3 {
   font-family: "Outfit", sans-serif;
-  font-size: clamp(1.6rem, 1.1rem + 1.4vw, 2.4rem);
+  font-size: 38px;
   margin: 0;
   font-weight: 400;
   line-height: 1;
@@ -81,7 +80,7 @@
 
 .career-info h4 {
   font-family: "Outfit", sans-serif;
-  font-size: clamp(1.3rem, 0.95rem + 1vw, 2rem);
+  font-size: 32px;
   line-height: 1.2;
   letter-spacing: 0.5px;
   font-weight: 500;
@@ -93,7 +92,7 @@
   font-family: "Outfit", sans-serif;
   font-weight: 400;
   letter-spacing: 0.5px;
-  font-size: clamp(14px, 0.9rem + 0.3vw, 18px);
+  font-size: 18px;
   text-transform: uppercase;
   margin: 12px 0px;
   color: var(--accentColor);
@@ -169,11 +168,34 @@
   }
 }
 
+@media only screen and (max-width: 1400px) {
+  .career-section h2 {
+    font-size: 60px;
+  }
+
+  .career-info h4 {
+    font-size: 26px;
+    line-height: 1.2;
+  }
+
+  .career-info h5 {
+    font-size: 16px;
+  }
+
+  .career-info h3 {
+    font-size: 30px;
+  }
+
+  .career-info-box p {
+    font-size: 16px;
+  }
+}
+
 @media only screen and (max-width: 1025px) {
   .career-section {
-    padding: clamp(60px, 9vw, 90px) 0px;
-    padding-top: clamp(140px, 22vw, 220px);
-    margin-top: clamp(-200px, -18vw, -100px);
+    padding: 70px 0px;
+    padding-top: 220px;
+    margin-top: -200px;
     margin-bottom: 0;
   }
 }
@@ -182,7 +204,7 @@
   .career-info-box {
     flex-direction: column;
     gap: 10px;
-    margin-bottom: clamp(48px, 9vw, 70px);
+    margin-bottom: 70px;
   }
 
   .career-info-in,
@@ -208,6 +230,7 @@
 
   .career-section h2 {
     width: 100%;
+    font-size: 40px;
     line-height: 1.1;
     margin-top: 0px;
     text-align: left;
@@ -217,14 +240,18 @@
     gap: 0px;
   }
 
+  .career-info h3 {
+    font-size: 33px;
+  }
+
   .career-info-in,
   .career-info-box p {
     padding-left: 5%;
   }
 
   .career-section {
-    padding-top: clamp(70px, 12vw, 90px);
-    margin-top: clamp(-70px, -8vw, -40px);
+    padding-top: 90px;
+    margin-top: -70px;
 
     align-items: start;
     place-items: inherit;

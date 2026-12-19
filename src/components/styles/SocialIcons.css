@@ -10,12 +10,12 @@
 .social-icons {
   position: absolute;
   left: -20px;
-  bottom: clamp(12px, 2.5vh, 20px);
+  bottom: 20px;
   display: none;
   flex-direction: column;
-  gap: clamp(6px, 1vw, 8px);
+  gap: 8px;
   z-index: 999;
-  padding: clamp(6px, 1vw, 10px);
+  padding: 10px;
 }
 .social-icons:hover {
   transition: 0.3s;
@@ -26,8 +26,8 @@
   /* transform: scale(1.2); */
 }
 .social-icons span {
-  width: clamp(38px, 3.2vw, 50px);
-  height: clamp(38px, 3.2vw, 50px);
+  width: 50px;
+  height: 50px;
   position: relative;
   display: flex;
 }
@@ -39,7 +39,7 @@
   top: var(--siTop, 50%);
   transform: translate(-50%, -50%);
   display: flex;
-  font-size: clamp(20px, 2vw, 28px);
+  font-size: 23px;
   will-change: left, top;
   transition: transform 0.3s ease-out;
 }
@@ -48,13 +48,13 @@
   z-index: 99;
   display: flex;
   gap: 5px;
-  bottom: clamp(24px, 5vh, 40px);
+  bottom: 40px;
   right: 0;
   width: auto;
   text-wrap: nowrap;
-  letter-spacing: clamp(2px, 0.3vw, 4px);
-  font-size: clamp(13px, 1vw, 15px);
-  line-height: 1.1;
+  letter-spacing: 4px;
+  font-size: 15px;
+  line-height: 15px;
   font-weight: 600;
   color: #5e5e5e;
   cursor: pointer;
@@ -67,14 +67,14 @@
 }
 div.resume-button span {
   color: #fff;
-  font-size: clamp(15px, 1.2vw, 17px);
+  font-size: 17px;
   margin-top: -1px;
   display: flex;
   align-items: center;
 }
 .check-line {
   position: fixed;
-  top: var(--vh);
+  top: 655px;
   left: 0;
   height: 1px;
   background-color: #ffffff;
@@ -84,17 +84,20 @@ div.resume-button span {
 @media only screen and (min-width: 900px) {
   .social-icons {
     display: flex;
-    gap: clamp(14px, 2vw, 20px);
+    gap: 20px;
+  }
+  .social-icons a {
+    font-size: 28px;
   }
 }
 @media only screen and (min-width: 768px) {
   .resume-button {
     transform: none;
-    font-size: clamp(15px, 1.3vw, 20px);
-    line-height: 1.1;
+    font-size: 20px;
+    line-height: 20px;
   }
   div.resume-button span {
-    font-size: clamp(17px, 1.5vw, 23px);
+    font-size: 23px;
     margin-top: -1.5px;
   }
 }
