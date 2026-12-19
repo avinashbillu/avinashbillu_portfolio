@@ -8,6 +8,7 @@ import Navbar from "./Navbar";
 import SocialIcons from "./SocialIcons";
 import WhatIDo from "./WhatIDo";
 import Work from "./Work";
+import CodingAchievements from "./CodingAchievements";
 import Certifications from "./Certifications";
 import Education from "./Education";
 import setSplitText from "./utils/splitText";
@@ -50,6 +51,7 @@ const MainContainer = ({ children }: PropsWithChildren) => {
                 <TechStack />
               </Suspense>
             )}
+            <CodingAchievements />
             <Certifications />
             <Education />
             <Contact />

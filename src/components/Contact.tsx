@@ -1,5 +1,6 @@
 import { MdArrowOutward, MdCopyright } from "react-icons/md";
 import "./styles/Contact.css";
+import { LEETCODE_PROFILE_URL } from "../data/socialConfig";
 
 const Contact = () => {
   return (
@@ -44,13 +45,13 @@ const Contact = () => {
               Linkedin <MdArrowOutward />
             </a>
             <a
-              href="https://x.com/Avinash01840342"
+              href={LEETCODE_PROFILE_URL}
               target="_blank"
               rel="noopener noreferrer"
               data-cursor="disable"
               className="contact-social"
             >
-              Twitter <MdArrowOutward />
+              LeetCode <MdArrowOutward />
             </a>
             <a
               href="https://www.instagram.com/avin_ash_.45/?hl=en"

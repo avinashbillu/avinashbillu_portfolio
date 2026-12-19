@@ -1,0 +1,147 @@
+/* ── Coding Achievements Section ── */
+.coding-section {
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  padding: clamp(48px, 7vw, 90px) 20px;
+  margin: auto;
+}
+
+.coding-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(28px, 4vw, 48px);
+  max-width: 1000px;
+  width: 100%;
+}
+
+.coding-section h2 {
+  font-size: clamp(32px, 4.5vw, 56px);
+  font-weight: 400;
+  font-family: sans-serif;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  margin: 0;
+  text-align: center;
+  background: linear-gradient(90deg, #89d6ff 0%, #f0f4ff 45%, #d9b3ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0px 0px 12px rgba(130, 176, 255, 0.25));
+}
+
+/* ── LeetCode Card ── */
+.leetcode-card {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 3vw, 36px);
+  width: 100%;
+  max-width: 640px;
+  padding: clamp(20px, 3vw, 32px) clamp(22px, 3.4vw, 42px);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.leetcode-card:hover,
+.leetcode-card:focus-visible {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(94, 234, 212, 0.45);
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.35),
+    0 0 24px rgba(94, 234, 212, 0.18);
+  outline: none;
+}
+
+.leetcode-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(40px, 6vw, 52px);
+  color: #ffa116; /* official LeetCode brand accent */
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 10px rgba(255, 161, 22, 0.25));
+}
+
+.leetcode-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.leetcode-name {
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.leetcode-subtitle {
+  font-size: clamp(12px, 1.2vw, 14px);
+  color: #a0a0a0;
+  font-weight: 400;
+}
+
+.leetcode-achievement {
+  margin-top: 4px;
+  font-size: clamp(13px, 1.4vw, 15px);
+  color: #cccccc;
+  font-weight: 400;
+}
+
+.leetcode-achievement strong {
+  color: var(--accentColor);
+  font-weight: 700;
+}
+
+.leetcode-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+  font-size: clamp(12.5px, 1.3vw, 14px);
+  font-weight: 500;
+  color: var(--accentColor);
+  white-space: nowrap;
+  transition: gap 0.3s ease;
+}
+
+.leetcode-card:hover .leetcode-cta,
+.leetcode-card:focus-visible .leetcode-cta {
+  gap: 11px;
+}
+
+.leetcode-cta svg {
+  font-size: 1.1em;
+  flex-shrink: 0;
+}
+
+/* Stack neatly on small screens */
+@media screen and (max-width: 560px) {
+  .leetcode-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .leetcode-cta {
+    margin-left: 0;
+  }
+}

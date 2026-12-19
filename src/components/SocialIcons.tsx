@@ -1,13 +1,10 @@
-import {
-  FaGithub,
-  FaInstagram,
-  FaLinkedinIn,
-  FaXTwitter,
-} from "react-icons/fa6";
+import { FaGithub, FaInstagram, FaLinkedinIn } from "react-icons/fa6";
+import { SiLeetcode } from "react-icons/si";
 import "./styles/SocialIcons.css";
 import { TbNotes } from "react-icons/tb";
 import { useEffect } from "react";
 import HoverLinks from "./HoverLinks";
+import { LEETCODE_PROFILE_URL } from "../data/socialConfig";
 
 const SocialIcons = () => {
   useEffect(() => {
@@ -70,20 +67,27 @@ const SocialIcons = () => {
           </a>
         </span>
         <span>
-          <a href="https://x.com/Avinash01840342" target="_blank">
-            <FaXTwitter />
+          <a
+            href={LEETCODE_PROFILE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <SiLeetcode />
           </a>
         </span>
         <span>
-          <a href="https://www.instagram.com/avin_ash_.45/?hl=en" target="_blank">
+          <a
+            href="https://www.instagram.com/avin_ash_.45/?hl=en"
+            target="_blank"
+          >
             <FaInstagram />
           </a>
         </span>
       </div>
-      <a 
-        className="resume-button" 
-        href="https://drive.google.com/file/d/132H2vz9JaOUPO0CCp93YlHlWexgsmOzC/view?usp=sharing" 
-        target="_blank" 
+      <a
+        className="resume-button"
+        href="https://drive.google.com/file/d/132H2vz9JaOUPO0CCp93YlHlWexgsmOzC/view?usp=sharing"
+        target="_blank"
         rel="noopener noreferrer"
       >
         <HoverLinks text="RESUME" />

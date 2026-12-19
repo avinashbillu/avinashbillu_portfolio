@@ -3,14 +3,15 @@
   position: relative;
   z-index: 1;
   background-color: var(--backgroundColor);
-  padding: 80px 0;
+  padding: clamp(28px, 5vh, 60px) 0;
 }
 
 .work-section h2 {
-  font-size: 70px;
+  font-size: clamp(38px, 4.2vw, 64px);
   font-weight: 500;
+  line-height: 1.1;
   margin-top: 0;
-  margin-bottom: 50px;
+  margin-bottom: clamp(16px, 2.6vh, 34px);
 }
 
 .work-section h2 > span {
@@ -44,28 +45,33 @@
   min-width: 100%;
   flex-shrink: 0;
   box-sizing: border-box;
-  padding: 80px 0;
-  min-height: 600px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(18px, 3vh, 40px) 0;
+  /* Fit one project within a single viewport on laptop/desktop */
+  min-height: min(calc(100dvh - 260px), 600px);
 }
 
 .carousel-content {
   display: flex;
-  align-items: flex-start;
-  gap: 80px;
+  align-items: center;
+  gap: clamp(32px, 4vw, 72px);
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
 }
 
 .carousel-info {
-  flex: 1.2;
+  flex: 1.1;
+  min-width: 0;
   display: flex;
-  gap: 40px;
+  gap: clamp(20px, 2.4vw, 40px);
   align-items: flex-start;
 }
 
 .carousel-number h3 {
-  font-size: 80px;
+  font-size: clamp(44px, 5vw, 72px);
   line-height: 1;
   margin: 0;
   font-weight: 700;
@@ -82,51 +88,52 @@
 .carousel-details {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 6px;
+  min-width: 0;
 }
 
 .carousel-details h4 {
-  font-size: 42px;
+  font-size: clamp(24px, 2.4vw, 36px);
   font-weight: 600;
   margin: 0;
   color: #fff;
   letter-spacing: -0.5px;
+  line-height: 1.15;
 }
 
 .carousel-category {
   font-weight: 400;
   color: var(--accentColor);
-  margin: 0;
-  font-size: 14px;
+  margin: 0 0 6px;
+  font-size: clamp(11px, 0.9vw, 13px);
   text-transform: uppercase;
   letter-spacing: 2px;
-  margin-bottom: 15px;
 }
 
 .carousel-description {
-  margin: 25px 0;
+  margin: clamp(10px, 1.6vh, 18px) 0 0;
   padding: 0;
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  max-width: 550px;
+  gap: clamp(8px, 1.3vh, 13px);
+  max-width: 560px;
 }
 
 .carousel-description li {
-  font-size: 15px;
-  line-height: 1.6;
+  font-size: clamp(12.5px, 0.85vw + 0.25rem, 15px);
+  line-height: 1.55;
   font-weight: 300;
   color: #c4c4c4;
   position: relative;
-  padding-left: 24px;
+  padding-left: 22px;
 }
 
 .carousel-description li::before {
   content: "";
   position: absolute;
   left: 0;
-  top: 9px;
+  top: 8px;
   width: 6px;
   height: 6px;
   border-radius: 50%;
@@ -134,35 +141,100 @@
   box-shadow: 0 0 10px var(--accentColor);
 }
 
-.carousel-tools {
-  margin-top: 30px;
-  padding: 15px 20px;
-  background: rgba(255, 255, 255, 0.03);
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  display: inline-block;
+/* ── Bottom bar: Tech Stacks (left) + actions (right) ── */
+.carousel-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: clamp(14px, 2vw, 28px);
+  width: 100%;
+  max-width: 1200px;
+  margin: clamp(20px, 3vh, 36px) auto 0;
+  padding-top: clamp(14px, 2vh, 22px);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.carousel-tools .tools-label {
+.carousel-tech {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.tools-label {
   font-size: 11px;
   font-weight: 600;
   opacity: 0.5;
   text-transform: uppercase;
   letter-spacing: 1.5px;
   display: block;
-  margin-bottom: 6px;
 }
 
-.carousel-tools p {
+.carousel-tech p {
   font-weight: 400;
   color: #fff;
   margin: 0;
-  font-size: 13px;
+  font-size: clamp(12px, 0.9vw, 14px);
   opacity: 0.9;
+  line-height: 1.5;
+}
+
+/* Project action buttons */
+.carousel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(10px, 1.5vw, 16px);
+  margin-left: auto;
+}
+
+.project-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: clamp(9px, 1vw, 12px) clamp(14px, 1.6vw, 20px);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: #eae5ec;
+  font-size: clamp(12px, 0.8rem + 0.2vw, 14px);
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.project-btn svg {
+  font-size: 1.2em;
+  flex-shrink: 0;
+}
+
+.project-btn:hover,
+.project-btn:focus-visible {
+  background: rgba(94, 234, 212, 0.12);
+  border-color: var(--accentColor);
+  color: var(--accentColor);
+  box-shadow: 0 0 20px rgba(94, 234, 212, 0.15);
+  outline: none;
+}
+
+.project-btn-live {
+  background: rgba(94, 234, 212, 0.12);
+  border-color: var(--accentColor);
+  color: var(--accentColor);
+}
+
+.project-btn-live:hover,
+.project-btn-live:focus-visible {
+  background: rgba(94, 234, 212, 0.2);
 }
 
 .carousel-image-wrapper {
   flex: 1;
+  min-width: 0;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -210,7 +282,7 @@
   display: flex;
   justify-content: center;
   gap: 12px;
-  margin-top: 35px;
+  margin-top: clamp(18px, 2.6vh, 32px);
 }
 
 .carousel-dot {
@@ -244,6 +316,7 @@
 
 .work-image-in {
   position: relative;
+  display: block;
 }
 
 .work-link {
@@ -285,8 +358,11 @@
 
 .work-image img {
   width: 100%;
-  max-width: 600px;
+  max-width: 560px;
   height: auto;
+  /* Height-aware so the image never pushes the slide past one viewport */
+  max-height: clamp(180px, 36vh, 400px);
+  object-fit: contain;
   border-radius: 12px;
   box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
   transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
@@ -308,88 +384,93 @@
   }
 }
 
+/* Keep arrows inside the frame once side margins shrink */
 @media only screen and (max-width: 1400px) {
-  .work-section h2 {
-    font-size: 50px;
-  }
-
-  .carousel-details h4 {
-    font-size: 22px;
-  }
-
-  .carousel-number h3 {
-    font-size: 45px;
-  }
-
-  .carousel-content {
-    gap: 40px;
-  }
-
   .carousel-arrow-left {
-    left: 10px;
+    left: 8px;
   }
 
   .carousel-arrow-right {
-    right: 10px;
+    right: 8px;
   }
 }
 
-@media only screen and (max-width: 1025px) {
+/* Tablet: stack info above image, allow natural vertical scroll */
+@media only screen and (max-width: 1024px) {
+  .carousel-slide {
+    min-height: auto;
+    padding: 30px 0;
+  }
+
   .carousel-content {
     flex-direction: column;
-    gap: 30px;
+    align-items: stretch;
+    gap: 28px;
   }
 
-  .carousel-info {
-    width: 100%;
-  }
-
+  .carousel-info,
   .carousel-image-wrapper {
     width: 100%;
   }
 
+  .carousel-image-wrapper {
+    order: -1;
+  }
+
+  .carousel-description {
+    max-width: 100%;
+  }
+
+  .carousel-footer {
+    align-items: flex-start;
+  }
+
   .carousel-arrow {
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
     font-size: 18px;
   }
 
   .carousel-arrow-left {
-    left: 10px;
+    left: 8px;
   }
 
   .carousel-arrow-right {
-    right: 10px;
+    right: 8px;
   }
 }
 
-@media only screen and (max-width: 900px) {
-  .work-section {
-    padding: 50px 0;
-  }
-
-  .work-section h2 {
-    font-size: 40px;
-    margin-bottom: 30px;
-  }
-
-  .carousel-number h3 {
-    font-size: 35px;
-  }
-
-  .carousel-details h4 {
-    font-size: 20px;
-  }
-
-  .carousel-content {
-    gap: 20px;
-  }
-
-  .carousel-slide {
-    padding: 30px 0;
-  }
-
+@media only screen and (max-width: 640px) {
   .work-image img {
-    max-height: 250px;
+    max-height: 42vh;
+  }
+
+  .carousel-arrow {
+    width: 38px;
+    height: 38px;
+    font-size: 16px;
+  }
+
+  .carousel-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .carousel-actions {
+    margin-left: 0;
+  }
+
+  .carousel-actions .project-btn {
+    flex: 1 1 auto;
+  }
+}
+
+@media only screen and (max-width: 420px) {
+  .carousel-actions {
+    flex-direction: column;
+  }
+
+  .carousel-actions .project-btn {
+    width: 100%;
   }
 }
